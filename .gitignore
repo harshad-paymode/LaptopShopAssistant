@@ -1,0 +1,7 @@
+*.ipynb
+*.csv
+__pycache__
+*.env
+*.pdf
+*.txt
+*.pkl

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Laptop Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="chat-container">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">L</div>
+          <div class="brand-text">
+            <div class="brand-name">Lappy</div>
+            <div class="brand-sub">Your Laptop Assistant</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="startBtn" class="btn secondary">Restart</button>
+          <button id="clearBtn" class="btn">Clear</button>
+        </div>
+      </header>
+
+      <main id="messages" class="messages" aria-live="polite" aria-atomic="false"></main>
+
+      <div class="input-area">
+        <input id="inputBox" type="text" placeholder="Type a message..." autocomplete="off" />
+        <button id="sendBtn" class="btn primary">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMPurify for sanitization -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.0/purify.min.js" integrity="sha512-jJfZ2g1X4k3mY3o0X0v0kWm9+PBrxq8Jt5t+7l8z3oQkZk7ZK3q9zdqkW8v1h9u6fE3o3Z+7Bv6y7Kc2s8d4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- marked: lightweight markdown -> HTML renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+   <!-- Load main.js from Flask static folder; use defer so DOM is ready -->
+<script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+</body>
+</html>
